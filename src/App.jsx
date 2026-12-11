@@ -343,7 +343,7 @@ function Footer({ privacy }) {
             <div>
               <span>Company</span>
               <Link to="/about">About TaskAccord</Link>
-              <a href="/about#team">Team</a>
+              <a href="/team/">Team</a>
               <Link to="/contact">Contact</Link>
               <a href="mailto:hello@taskaccord.example">hello@taskaccord.example</a>
               <CompanyAddress className="footer-address" />
@@ -2612,7 +2612,8 @@ export function App() {
   }, [clean]);
   useScrollReveal(clean,animationsPaused);
   let page;
-  if (home) page = <Home/>;
+  if (home) page = <><Home/><Team showPageLink /></>;
+  else if (clean === "/team") page = <Team standalone />;
   else if (clean === "/product" || modules.some(m=>clean === `/product/${m.slug}`))
     page = <ProductPage slug={clean.split("/")[2]} />;
   else if (clean === "/how-it-works") page = <HowPage />;
