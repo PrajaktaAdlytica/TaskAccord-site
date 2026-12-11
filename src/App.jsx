@@ -1693,7 +1693,7 @@ function PreviewAccess() {
 }
 
 function Demo({ path, consent }) {
-  const clean = path.split("?")[0],
+  const clean = path.split("?")[0].replace(/\/+$/, "") || "/",
     id = /^\/demo\/(tasks|report)\//.test(clean)
       ? clean.split("/").pop()
       : null;
