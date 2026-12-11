@@ -1693,7 +1693,7 @@ function PreviewAccess() {
 }
 
 function Demo({ path, consent }) {
-  const clean = path.split("?")[0].replace(/\/+$/, "") || "/",
+  const clean = path.split("?")[0],
     id = /^\/demo\/(tasks|report)\//.test(clean)
       ? clean.split("/").pop()
       : null;
@@ -2588,7 +2588,7 @@ export function App() {
     window.addEventListener("popstate", f);
     return () => window.removeEventListener("popstate", f);
   }, []);
-  const clean = path.split("?")[0],
+  const clean = path.split("?")[0].replace(/\/+$/, "") || "/",
     demo = clean.startsWith("/demo"),
     home = clean === "/";
   useEffect(() => {
