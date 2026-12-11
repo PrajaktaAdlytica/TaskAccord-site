@@ -1,5 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { copyFile, mkdir } from "node:fs/promises";
+import { join } from "node:path";
 
 export default defineConfig({
   build: {
@@ -15,5 +17,15 @@ export default defineConfig({
       clientFiles: ["./src/main.jsx"],
     },
   },
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: "static-about-entry",
+      async writeBundle({ dir }) {
+        const about = join(dir, "about");
+        await mkdir(about, { recursive: true });
+        await copyFile(join(dir, "index.html"), join(about, "index.html"));
+      },
+    },
+  ],
 });

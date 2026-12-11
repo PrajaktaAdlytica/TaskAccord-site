@@ -1,3 +1,4 @@
+import { Team } from "./Team";
 import { useEffect, useRef, useState } from "react";
 import {
   modules,
@@ -342,6 +343,7 @@ function Footer({ privacy }) {
             <div>
               <span>Company</span>
               <Link to="/about">About TaskAccord</Link>
+              <a href="/about#team">Team</a>
               <Link to="/contact">Contact</Link>
               <a href="mailto:hello@taskaccord.example">hello@taskaccord.example</a>
               <CompanyAddress className="footer-address" />
@@ -1378,6 +1380,7 @@ function CompanyPage({ type }) {
             </p>
           </div>
         </section>
+        <Team />
       </PageShell>
     );
   const title =
